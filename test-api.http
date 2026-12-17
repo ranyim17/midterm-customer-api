@@ -1,0 +1,38 @@
+### 1. មើលបញ្ជី Customer ទាំងអស់ (GET)
+GET http://localhost:8080/api/customers
+
+### 2. បង្កើត Customer ថ្មី - ទិន្នន័យត្រឹមត្រូវ (POST -> គួរចេញ 201 Created)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "name": "Rany",
+  "email": "rany@example.com",
+  "phone": "012345678"
+}
+
+### 3. តេស្ត Validation - ទិន្នន័យខុស (POST -> គួរចេញ 400 Bad Request)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "phone": ""
+}
+
+### 4. មើល Customer តាម ID 1 (GET)
+GET http://localhost:8080/api/customers/1
+
+### 5. កែប្រែទិន្នន័យ Customer ID 1 (PUT)
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "name": "Rany Updated",
+  "email": "rany.updated@example.com",
+  "phone": "098765432"
+}
+
+### 6. លុប Customer ID 1 (DELETE)
+DELETE http://localhost:8080/api/customers/1

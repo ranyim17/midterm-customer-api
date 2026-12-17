@@ -1,38 +1,52 @@
-### 1. មើលបញ្ជី Customer ទាំងអស់ (GET)
-GET http://localhost:8080/api/customers
+### ==========================================
+### Customer REST API - Midterm Demo Requests
+### Base URL: http://localhost:8080/api/customers
+### ==========================================
 
-### 2. បង្កើត Customer ថ្មី - ទិន្នន័យត្រឹមត្រូវ (POST -> គួរចេញ 201 Created)
+### 1. Get all customers (Initial list)
+GET http://localhost:8080/api/customers
+Accept: application/json
+
+### 2. Create a valid customer (Expect: 201 Created)
 POST http://localhost:8080/api/customers
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Rany",
-  "email": "rany@example.com",
+  "name": "Sokha Chan",
+  "email": "sokha.chan@example.com",
   "phone": "012345678"
 }
 
-### 3. តេស្ត Validation - ទិន្នន័យខុស (POST -> គួរចេញ 400 Bad Request)
+### 3. Create customer with invalid data to test @Valid (Expect: 400 Bad Request)
 POST http://localhost:8080/api/customers
 Content-Type: application/json
+Accept: application/json
 
 {
   "name": "",
-  "email": "not-an-email",
+  "email": "invalid-email-format",
   "phone": ""
 }
 
-### 4. មើល Customer តាម ID 1 (GET)
+### 4. Get customer by ID (Expect: 200 OK)
 GET http://localhost:8080/api/customers/1
+Accept: application/json
 
-### 5. កែប្រែទិន្នន័យ Customer ID 1 (PUT)
+### 5. Get customer with non-existent ID (Expect: 404 Not Found)
+GET http://localhost:8080/api/customers/999
+Accept: application/json
+
+### 6. Update existing customer by ID (Expect: 200 OK)
 PUT http://localhost:8080/api/customers/1
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Rany Updated",
-  "email": "rany.updated@example.com",
+  "name": "Sokha Chan Updated",
+  "email": "sokha.updated@example.com",
   "phone": "098765432"
 }
 
-### 6. លុប Customer ID 1 (DELETE)
+### 7. Delete customer by ID (Expect: 204 No Content)
 DELETE http://localhost:8080/api/customers/1
